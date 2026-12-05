@@ -1,0 +1,422 @@
+:root {
+  --forest: #1f4a2c;
+  --grass: #3a8a3f;
+  --leaf: #dcf0cc;
+  --meadow: #f3f9ee;
+  --paper: #ffffff;
+  --sun: #ffc23d;
+  --sun-dark: #f2ad12;
+  --clay: #c4532f;
+  --line: #d5e6ca;
+  --field-line: #b9d2ab;
+  --muted: #587060;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Figtree", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--forest);
+  background: var(--meadow);
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 800; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; }
+
+:focus-visible { outline: 3px solid var(--sun-dark); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.hint { color: var(--muted); font-size: 0.9375rem; margin: 0.25rem 0 0; }
+
+/* Yläpalkki */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem clamp(1rem, 4vw, 3rem);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.brand::before {
+  content: "";
+  width: 1.1rem; height: 1.1rem;
+  background: var(--grass);
+  border-radius: 0 70% 0 70%;
+}
+
+.site-nav { display: flex; gap: 0.25rem; }
+
+.site-nav a {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-s);
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-nav a:hover { background: var(--meadow); }
+.site-nav a[aria-current="page"] { background: var(--leaf); font-weight: 700; }
+
+/* Hero */
+
+.hero {
+  position: relative;
+  background: var(--leaf);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2.25rem;
+  background: var(--meadow);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.hero h1 { font-size: clamp(2rem, 4.2vw, 2.75rem); }
+
+.hero p {
+  margin: 0.6rem 0 0;
+  color: #3f5f47;
+  font-size: 1.0625rem;
+  max-width: 32rem;
+}
+
+/* Sisältö */
+
+.content {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.hero + .content { padding-top: 0.5rem; }
+
+/* Lomakekentät */
+
+.field { display: grid; gap: 0.35rem; min-width: 0; }
+
+.field > span { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+
+input[type="text"], input[type="search"], input[type="email"],
+input[type="password"], input[type="number"], select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--forest);
+  background: var(--paper);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-s);
+}
+
+input:hover, select:hover { border-color: var(--grass); }
+
+/* Suodattimet */
+
+.filters {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(14rem, 1.6fr) repeat(4, minmax(9rem, 1fr));
+  gap: 1rem 1.25rem;
+  align-items: end;
+  padding: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: 0 6px 24px rgba(31, 74, 44, 0.08);
+}
+
+.field-search input {
+  padding-left: 2.4rem;
+  border: 2px solid var(--sun);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4a2c' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")
+    no-repeat 0.75rem center / 1.1rem,
+    var(--paper);
+}
+
+.field-search input:hover, .field-search input:focus { border-color: var(--sun-dark); }
+
+/* Pyörälistaus */
+
+.results-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 2.25rem 0 1rem;
+}
+
+.results-head p { margin: 0; color: var(--muted); }
+
+.bike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+/* Pyörätyyppien värit */
+.type-city     { --bike-frame: #e09a00; --bike-bg: #fff4d1; }
+.type-mountain { --bike-frame: #c4532f; --bike-bg: #fbe6dc; }
+.type-electric { --bike-frame: #2f7fa6; --bike-bg: #def0f8; --bike-accent: #ffc23d; }
+.type-kids     { --bike-frame: #3a8a3f; --bike-bg: #e1f2d6; }
+
+.bike-card, .mini-art { --bike-tire: var(--forest); }
+
+.bike-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.bike-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--bike-bg);
+}
+
+.bike-svg { width: 78%; height: auto; }
+
+.bike-info { padding: 1rem 1.1rem 1.1rem; }
+
+.bike-meta { margin: 0.15rem 0 0.9rem; color: var(--muted); font-size: 0.9375rem; }
+
+.bike-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.price { margin: 0; color: var(--muted); }
+.price strong { color: var(--forest); font-size: 1.3rem; }
+
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-available     { background: #dcf0cc; color: #2d6e31; }
+.status-rented        { background: #fbe6dc; color: var(--clay); }
+.status-inmaintenance { background: #eceee9; color: #5a625c; }
+
+.notice {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2rem;
+  background: var(--paper);
+  border: 1px dashed var(--field-line);
+  border-radius: var(--radius-m);
+  color: var(--muted);
+}
+
+.notice p { margin: 0; }
+
+.notice-error { border: 1px solid #e8bba9; background: #fdf0ea; color: var(--clay); }
+
+/* Sivutus */
+
+.pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 2rem;
+}
+
+.page-num {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  font: inherit;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.page-num[aria-current="page"] { background: var(--sun); border-color: var(--sun); font-weight: 700; }
+
+/* Painikkeet */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--forest);
+  background: var(--paper);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.btn:hover { border-color: var(--forest); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary { background: var(--sun); border-color: var(--sun); font-weight: 700; }
+.btn-primary:hover:not(:disabled) { background: var(--sun-dark); border-color: var(--sun-dark); }
+
+.btn-danger { color: var(--clay); }
+.btn-danger:hover { border-color: var(--clay); }
+
+.btn-small { min-height: 2.1rem; padding: 0.3rem 0.7rem; font-size: 0.875rem; }
+
+/* Ylläpito */
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 1.5rem;
+}
+
+.login-view { display: grid; place-items: start center; padding-top: 3rem; }
+.login-panel { display: grid; gap: 1rem; width: min(26rem, 100%); }
+.login-panel h1 { font-size: 1.6rem; }
+
+.admin .content { max-width: 86rem; }
+
+.admin-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.admin-grid > * { min-width: 0; }
+
+.bike-form { display: grid; gap: 1rem; position: sticky; top: 1rem; }
+
+.check { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.check input { width: 1.2rem; height: 1.2rem; accent-color: var(--grass); }
+
+.form-error { margin: 0; color: var(--clay); font-size: 0.9375rem; }
+.form-error:empty { display: none; }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.table-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1rem; margin-bottom: 1rem; }
+.table-head .hint { margin: 0; }
+
+.table-wrap { position: relative; overflow-x: auto; }
+
+.bike-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+
+.bike-table th {
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.bike-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid #e7f0e1;
+  vertical-align: middle;
+}
+
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.cell-model { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+.model-text small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8125rem; }
+
+.mini-art {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem; height: 1.9rem;
+  border-radius: 6px;
+  background: var(--bike-bg);
+}
+
+.mini-art .bike-svg { width: 90%; }
+
+.row-actions > div { display: flex; gap: 0.35rem; justify-content: flex-end; }
+
+/* Ilmoitus */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 10;
+  max-width: calc(100% - 2rem);
+  padding: 0.8rem 1.2rem;
+  background: var(--forest);
+  color: var(--paper);
+  border-left: 4px solid var(--sun);
+  border-radius: var(--radius-s);
+  transform: translate(-50%, calc(100% + 2rem));
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0.25s;
+}
+
+.toast.visible { transform: translate(-50%, 0); visibility: visible; }
+
+/* Mobiili */
+
+@media (max-width: 64rem) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .field-search { grid-column: 1 / -1; }
+  .admin-grid { grid-template-columns: 1fr; }
+  .bike-form { position: static; }
+}
+
+@media (max-width: 36rem) {
+  .filters { grid-template-columns: 1fr; }
+  .admin-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

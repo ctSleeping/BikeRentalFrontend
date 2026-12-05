@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polku – pyörävuokraus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Polku</a>
+    <nav class="site-nav" aria-label="Päävalikko">
+      <a href="index.html" aria-current="page">Pyörät</a>
+      <a href="admin.html">Kirjaudu</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Löydä pyörä läheltä.</h1>
+    <p>Selaa vuokrattavia pyöriä, vertaa tuntihintoja ja valitse asema, jolta noudat.</p>
+  </section>
+
+  <main class="content">
+    <form class="filters" id="filters" role="search">
+      <label class="field field-search">
+        <span>Hae mallin nimellä</span>
+        <input type="search" id="filter-search" placeholder="Esim. Helkama" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>Pyörätyyppi</span>
+        <select id="filter-type">
+          <option value="">Kaikki tyypit</option>
+          <option value="City">Kaupunkipyörä</option>
+          <option value="Mountain">Maastopyörä</option>
+          <option value="Electric">Sähköpyörä</option>
+          <option value="Kids">Lasten pyörä</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Tila</span>
+        <select id="filter-status">
+          <option value="">Kaikki</option>
+          <option value="Available">Vapaana</option>
+          <option value="Rented">Vuokrattu</option>
+          <option value="InMaintenance">Huollossa</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Asema</span>
+        <select id="filter-station">
+          <option value="">Kaikki asemat</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Järjestys</span>
+        <select id="filter-sort">
+          <option value="price-asc">Halvin ensin</option>
+          <option value="price-desc">Kallein ensin</option>
+          <option value="name">Nimen mukaan</option>
+        </select>
+      </label>
+    </form>
+
+    <div class="results-head">
+      <h2>Pyörät</h2>
+      <p id="result-count" aria-live="polite"></p>
+    </div>
+
+    <div id="bike-grid" class="bike-grid"></div>
+    <nav class="pager" id="pager" aria-label="Sivut"></nav>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="bikes.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
